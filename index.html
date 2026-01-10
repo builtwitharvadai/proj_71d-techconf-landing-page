@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>TechConf 2026 - Premier Technology Conference | June 15-17, San Francisco</title>
-  <meta name="description" content="Join industry leaders at TechConf 2026. Three days of cutting-edge tech insights, networking, and innovation in San Francisco.">
+  <title>TechConf 2026 - Premier Technology Conference | San Francisco</title>
+  <meta name="description" content="Join industry leaders at TechConf 2026 in San Francisco. Three days of cutting-edge tech talks, networking, and innovation.">
   
   <meta property="og:title" content="TechConf 2026 - Premier Technology Conference">
-  <meta property="og:description" content="Join industry leaders at TechConf 2026. Three days of cutting-edge tech insights, networking, and innovation.">
+  <meta property="og:description" content="Join industry leaders at TechConf 2026 in San Francisco. Three days of cutting-edge tech talks, networking, and innovation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://techconf2026.com">
   
@@ -15,386 +15,207 @@
   
   <link rel="canonical" href="https://techconf2026.com">
   
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/navigation.css">
   <link rel="stylesheet" href="styles/sections.css">
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/speakers.css">
   <link rel="stylesheet" href="styles/schedule.css">
+  <link rel="stylesheet" href="styles/pricing.css">
+  
+  <script type="module" src="scripts/navigation.js" defer></script>
+  <script type="module" src="scripts/modal.js" defer></script>
+  <script type="module" src="scripts/schedule.js" defer></script>
+  <script type="module" src="scripts/registration.js" defer></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-
+  
   <header role="banner">
     <nav role="navigation" aria-label="Main navigation">
       <div class="nav-container">
         <div class="nav-brand">
-          <a href="#hero" aria-label="TechConf 2026 Home">TechConf 2026</a>
+          <a href="/" aria-label="TechConf 2026 Home">TechConf 2026</a>
         </div>
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
           <span class="hamburger"></span>
         </button>
         <ul id="nav-menu" class="nav-menu" role="list">
-          <li><a href="#about">About</a></li>
+          <li><a href="#home" aria-current="page">Home</a></li>
           <li><a href="#speakers">Speakers</a></li>
           <li><a href="#schedule">Schedule</a></li>
           <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#registration">Register</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#register" class="nav-cta">Register Now</a></li>
         </ul>
       </div>
     </nav>
   </header>
-
+  
   <main id="main" role="main">
-    <section id="hero" class="hero-section">
-      <div class="container">
+    <section id="home" class="hero-section">
+      <div class="hero-content">
         <h1>TechConf 2026</h1>
-        <p class="hero-subtitle">Shaping the Future of Technology</p>
-        <p class="hero-date">June 15-17, 2026 | San Francisco, CA</p>
-        <div class="hero-cta">
-          <a href="#registration" class="btn btn-primary">Register Now</a>
-          <a href="#about" class="btn btn-secondary">Learn More</a>
+        <p class="hero-subtitle">The Future of Technology</p>
+        <p class="hero-description">Join us for three days of innovation, networking, and cutting-edge technology discussions</p>
+        <div class="hero-actions">
+          <a href="#register" class="btn btn-primary">Register Now</a>
+          <a href="#schedule" class="btn btn-secondary">View Schedule</a>
         </div>
       </div>
     </section>
-
-    <section id="about" class="about-section section">
-      <div class="container">
-        <h2>About TechConf 2026</h2>
-        <p>Join us for three days of cutting-edge technology insights, networking opportunities, and hands-on workshops. TechConf 2026 brings together industry leaders, innovators, and technology enthusiasts from around the world.</p>
-      </div>
-    </section>
-
-    <section id="speakers" class="speakers-section section">
+    
+    <section id="speakers" class="speakers-section">
       <div class="container">
         <h2>Featured Speakers</h2>
         <div class="speakers-grid">
-          <article class="speaker-card">
-            <img src="https://via.placeholder.com/300x300" alt="Dr. Sarah Chen" loading="lazy" width="300" height="300">
-            <h3>Dr. Sarah Chen</h3>
-            <p class="speaker-title">AI Research Director</p>
-            <p class="speaker-company">TechCorp</p>
-            <button class="btn-link" data-speaker="sarah-chen" aria-label="View Dr. Sarah Chen's bio">View Bio</button>
-          </article>
-          <article class="speaker-card">
-            <img src="https://via.placeholder.com/300x300" alt="Marcus Rodriguez" loading="lazy" width="300" height="300">
-            <h3>Marcus Rodriguez</h3>
-            <p class="speaker-title">Cloud Architecture Lead</p>
-            <p class="speaker-company">CloudScale</p>
-            <button class="btn-link" data-speaker="marcus-rodriguez" aria-label="View Marcus Rodriguez's bio">View Bio</button>
-          </article>
-          <article class="speaker-card">
-            <img src="https://via.placeholder.com/300x300" alt="Emily Watson" loading="lazy" width="300" height="300">
-            <h3>Emily Watson</h3>
-            <p class="speaker-title">Cybersecurity Expert</p>
-            <p class="speaker-company">SecureNet</p>
-            <button class="btn-link" data-speaker="emily-watson" aria-label="View Emily Watson's bio">View Bio</button>
-          </article>
+          <!-- Speaker cards will be populated here -->
         </div>
       </div>
     </section>
-
-    <section id="schedule" class="schedule-section section">
+    
+    <section id="schedule" class="schedule-section">
       <div class="container">
         <h2>Conference Schedule</h2>
-        <div class="schedule-tabs">
-          <button class="schedule-tab active" data-day="day1" aria-selected="true" role="tab">Day 1 - June 15</button>
-          <button class="schedule-tab" data-day="day2" aria-selected="false" role="tab">Day 2 - June 16</button>
-          <button class="schedule-tab" data-day="day3" aria-selected="false" role="tab">Day 3 - June 17</button>
-        </div>
-        <div class="schedule-content">
-          <div class="schedule-day active" data-day="day1" role="tabpanel">
-            <div class="schedule-item">
-              <time class="schedule-time" datetime="09:00">9:00 AM</time>
-              <div class="schedule-details">
-                <h3>Opening Keynote</h3>
-                <p>Dr. Sarah Chen - The Future of AI</p>
-              </div>
-            </div>
-            <div class="schedule-item">
-              <time class="schedule-time" datetime="11:00">11:00 AM</time>
-              <div class="schedule-details">
-                <h3>Workshop: Cloud Architecture</h3>
-                <p>Marcus Rodriguez - Building Scalable Systems</p>
-              </div>
-            </div>
-          </div>
-          <div class="schedule-day" data-day="day2" role="tabpanel">
-            <div class="schedule-item">
-              <time class="schedule-time" datetime="09:00">9:00 AM</time>
-              <div class="schedule-details">
-                <h3>Security Best Practices</h3>
-                <p>Emily Watson - Protecting Your Infrastructure</p>
-              </div>
-            </div>
-          </div>
-          <div class="schedule-day" data-day="day3" role="tabpanel">
-            <div class="schedule-item">
-              <time class="schedule-time" datetime="09:00">9:00 AM</time>
-              <div class="schedule-details">
-                <h3>Closing Keynote</h3>
-                <p>Panel Discussion - The Next Decade in Tech</p>
-              </div>
-            </div>
-          </div>
+        <div class="schedule-container">
+          <!-- Schedule content will be populated here -->
         </div>
       </div>
     </section>
-
-    <section id="pricing" class="pricing-section section">
+    
+    <section id="pricing" class="pricing-section">
       <div class="container">
         <h2>Ticket Pricing</h2>
-        <p class="section-subtitle">Choose the perfect ticket for your conference experience</p>
-        
         <div class="pricing-grid">
-          <article class="pricing-card">
-            <div class="pricing-badge">Limited Time</div>
-            <div class="pricing-header">
-              <h3 class="pricing-tier">Early Bird</h3>
-              <p class="pricing-description">Perfect for early planners</p>
-            </div>
-            <div class="pricing-price">
-              <span class="price-currency">$</span>
-              <span class="price-amount">299</span>
-              <span class="price-period">per ticket</span>
-              <span class="price-original">Regular $399</span>
-            </div>
-            <ul class="pricing-features">
-              <li><span>✓</span> Full conference access</li>
-              <li><span>✓</span> All keynote sessions</li>
-              <li><span>✓</span> Workshop access</li>
-              <li><span>✓</span> Conference materials</li>
-              <li><span>✓</span> Networking events</li>
-              <li class="feature-disabled"><span>✗</span> VIP lounge access</li>
-              <li class="feature-disabled"><span>✗</span> One-on-one sessions</li>
-            </ul>
-            <a href="#registration" class="pricing-cta">Get Early Bird</a>
-          </article>
-
-          <article class="pricing-card featured">
-            <div class="pricing-badge">Most Popular</div>
-            <div class="pricing-header">
-              <h3 class="pricing-tier">Regular</h3>
-              <p class="pricing-description">Best value for attendees</p>
-            </div>
-            <div class="pricing-price">
-              <span class="price-currency">$</span>
-              <span class="price-amount">399</span>
-              <span class="price-period">per ticket</span>
-            </div>
-            <ul class="pricing-features">
-              <li><span>✓</span> Full conference access</li>
-              <li><span>✓</span> All keynote sessions</li>
-              <li><span>✓</span> Workshop access</li>
-              <li><span>✓</span> Conference materials</li>
-              <li><span>✓</span> Networking events</li>
-              <li><span>✓</span> <strong>Digital recordings</strong></li>
-              <li class="feature-disabled"><span>✗</span> VIP lounge access</li>
-            </ul>
-            <a href="#registration" class="pricing-cta">Get Regular Ticket</a>
-          </article>
-
-          <article class="pricing-card">
-            <div class="pricing-badge">Premium</div>
-            <div class="pricing-header">
-              <h3 class="pricing-tier">VIP</h3>
-              <p class="pricing-description">Ultimate conference experience</p>
-            </div>
-            <div class="pricing-price">
-              <span class="price-currency">$</span>
-              <span class="price-amount">599</span>
-              <span class="price-period">per ticket</span>
-            </div>
-            <ul class="pricing-features">
-              <li><span>✓</span> Full conference access</li>
-              <li><span>✓</span> All keynote sessions</li>
-              <li><span>✓</span> Workshop access</li>
-              <li><span>✓</span> Conference materials</li>
-              <li><span>✓</span> Networking events</li>
-              <li><span>✓</span> Digital recordings</li>
-              <li><span>✓</span> <strong>VIP lounge access</strong></li>
-              <li><span>✓</span> <strong>One-on-one sessions</strong></li>
-              <li><span>✓</span> <strong>Priority seating</strong></li>
-            </ul>
-            <a href="#registration" class="pricing-cta">Get VIP Access</a>
-          </article>
-        </div>
-
-        <div class="feature-comparison">
-          <h3>Feature Comparison</h3>
-          <table class="comparison-table">
-            <thead>
-              <tr>
-                <th scope="col">Feature</th>
-                <th scope="col">Early Bird</th>
-                <th scope="col">Regular</th>
-                <th scope="col">VIP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Conference Access</td>
-                <td><span class="feature-check">✓</span></td>
-                <td><span class="feature-check">✓</span></td>
-                <td><span class="feature-check">✓</span></td>
-              </tr>
-              <tr>
-                <td>All Keynotes</td>
-                <td><span class="feature-check">✓</span></td>
-                <td><span class="feature-check">✓</span></td>
-                <td><span class="feature-check">✓</span></td>
-              </tr>
-              <tr>
-                <td>Workshop Access</td>
-                <td><span class="feature-check">✓</span></td>
-                <td><span class="feature-check">✓</span></td>
-                <td><span class="feature-check">✓</span></td>
-              </tr>
-              <tr>
-                <td>Digital Recordings</td>
-                <td><span class="feature-cross">✗</span></td>
-                <td><span class="feature-check">✓</span></td>
-                <td><span class="feature-check">✓</span></td>
-              </tr>
-              <tr>
-                <td>VIP Lounge</td>
-                <td><span class="feature-cross">✗</span></td>
-                <td><span class="feature-cross">✗</span></td>
-                <td><span class="feature-check">✓</span></td>
-              </tr>
-              <tr>
-                <td>One-on-One Sessions</td>
-                <td><span class="feature-cross">✗</span></td>
-                <td><span class="feature-cross">✗</span></td>
-                <td><span class="feature-check">✓</span></td>
-              </tr>
-              <tr>
-                <td>Priority Seating</td>
-                <td><span class="feature-cross">✗</span></td>
-                <td><span class="feature-cross">✗</span></td>
-                <td><span class="feature-check">✓</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="pricing-note">
-          All prices are in USD. Early Bird pricing available until March 31, 2026. Group discounts available for 5+ attendees.
-        </p>
-      </div>
-    </section>
-
-    <section id="registration" class="registration-section section">
-      <div class="container">
-        <h2>Register for TechConf 2026</h2>
-        <p class="section-subtitle">Secure your spot at the premier technology conference</p>
-
-        <div class="registration-form">
-          <div class="form-message" data-form-message role="status" aria-live="polite"></div>
-
-          <form id="registration-form" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" novalidate>
-            <fieldset>
-              <legend>Attendee Information</legend>
-
-              <div class="form-field" data-field>
-                <label for="registration-name">
-                  Full Name
-                  <span aria-label="required">*</span>
-                </label>
-                <input 
-                  type="text" 
-                  id="registration-name" 
-                  name="name"
-                  required
-                  aria-required="true"
-                  aria-invalid="false"
-                  autocomplete="name"
-                  minlength="2"
-                  maxlength="100"
-                >
-                <span class="error" data-field-error role="alert"></span>
-              </div>
-
-              <div class="form-field" data-field>
-                <label for="registration-email">
-                  Email Address
-                  <span aria-label="required">*</span>
-                </label>
-                <input 
-                  type="email" 
-                  id="registration-email" 
-                  name="email"
-                  required
-                  aria-required="true"
-                  aria-invalid="false"
-                  autocomplete="email"
-                  inputmode="email"
-                >
-                <span class="hint">We'll send your confirmation to this email</span>
-                <span class="error" data-field-error role="alert"></span>
-              </div>
-
-              <div class="form-field" data-field>
-                <label for="registration-company">
-                  Company/Organization
-                </label>
-                <input 
-                  type="text" 
-                  id="registration-company" 
-                  name="company"
-                  autocomplete="organization"
-                  maxlength="100"
-                >
-                <span class="error" data-field-error role="alert"></span>
-              </div>
-
-              <div class="form-field" data-field>
-                <label for="registration-ticket">
-                  Ticket Type
-                  <span aria-label="required">*</span>
-                </label>
-                <select 
-                  id="registration-ticket" 
-                  name="ticket"
-                  required
-                  aria-required="true"
-                  aria-invalid="false"
-                >
-                  <option value="">Select a ticket type</option>
-                  <option value="early-bird">Early Bird - $299</option>
-                  <option value="regular">Regular - $399</option>
-                  <option value="vip">VIP - $599</option>
-                </select>
-                <span class="error" data-field-error role="alert"></span>
-              </div>
-
-              <input type="hidden" name="_subject" value="TechConf 2026 Registration">
-              <input type="hidden" name="_next" value="https://techconf2026.com/thank-you">
-
-              <button 
-                type="submit" 
-                class="form-submit"
-                data-submit-registration
-                aria-busy="false"
-              >
-                <span class="button-text">Register Now</span>
-                <span class="button-spinner" aria-hidden="true"></span>
-              </button>
-            </fieldset>
-          </form>
+          <!-- Pricing cards will be populated here -->
         </div>
       </div>
     </section>
   </main>
-
-  <footer role="contentinfo">
-    <div class="container">
-      <p>&copy; 2026 TechConf. All rights reserved.</p>
+  
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <a href="/">TechConf 2026</a>
+          </div>
+          <p class="footer-description">
+            Join us for the premier technology conference of 2026. Three days of innovation, networking, and cutting-edge discussions with industry leaders.
+          </p>
+          <div class="social-links">
+            <a href="https://twitter.com/techconf2026" class="social-link" data-social-link="twitter" aria-label="Follow us on Twitter" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="https://linkedin.com/company/techconf2026" class="social-link" data-social-link="linkedin" aria-label="Connect on LinkedIn" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a href="https://facebook.com/techconf2026" class="social-link" data-social-link="facebook" aria-label="Like us on Facebook" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-contact">
+          <h3 class="footer-heading">Contact Us</h3>
+          <div class="contact-item">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:info@techconf2024.com">info@techconf2024.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone" aria-hidden="true"></i>
+            <a href="tel:+1-555-8324-2663">+1-555-TECH-CONF</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>San Francisco Convention Center<br>747 Howard St, San Francisco, CA 94103</span>
+          </div>
+        </div>
+        
+        <div class="footer-links-section">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#speakers">Speakers</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/faq">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-newsletter">
+          <h3 class="footer-heading">Newsletter</h3>
+          <p class="newsletter-description">
+            Stay updated with the latest conference news, speaker announcements, and exclusive offers.
+          </p>
+          <form id="newsletter-form" class="newsletter-form" method="POST" novalidate>
+            <div class="newsletter-input-group">
+              <input 
+                type="email" 
+                id="newsletter-email" 
+                name="email"
+                class="newsletter-input"
+                placeholder="Enter your email"
+                required
+                aria-required="true"
+                aria-invalid="false"
+                aria-describedby="newsletter-error"
+                autocomplete="email"
+                inputmode="email"
+                data-newsletter-field
+              >
+              <button 
+                type="submit" 
+                class="newsletter-submit"
+                data-submit-newsletter
+                aria-busy="false"
+              >
+                <span class="button-text">Subscribe</span>
+              </button>
+            </div>
+            <span id="newsletter-error" class="newsletter-error" role="alert" aria-live="polite" data-newsletter-error style="display: none;"></span>
+            <div class="newsletter-message" data-newsletter-message style="display: none;"></div>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-map">
+        <h3 class="footer-heading">Venue Location</h3>
+        <div class="map-container">
+          <iframe 
+            id="venue-map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0977736788845!2d-122.40121968468198!3d37.78393797975771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085807d3c2b0c4d%3A0x6c8c3f3f3f3f3f3f!2sMoscone%20Center!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="San Francisco Convention Center location map"
+            aria-label="Map showing San Francisco Convention Center location"
+          ></iframe>
+          <div class="map-fallback" style="display: none;">
+            <p>Map could not be loaded. Visit us at San Francisco Convention Center, 747 Howard St, San Francisco, CA 94103</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2026 TechConf. All rights reserved.
+        </p>
+        <nav class="footer-meta" aria-label="Footer navigation">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/accessibility">Accessibility</a>
+        </nav>
+      </div>
     </div>
   </footer>
-
-  <script src="scripts/navigation.js"></script>
-  <script src="scripts/modal.js"></script>
-  <script src="scripts/schedule.js"></script>
+  
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
