@@ -3,156 +3,384 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>TechConf 2026 - Premier Technology Conference</title>
-  <meta name="description" content="Join industry leaders at TechConf 2026 for cutting-edge insights on AI, cloud computing, and software development. June 15-17, 2026.">
+  <title>TechConf 2026 - Premier Technology Conference | June 15-17, San Francisco</title>
+  <meta name="description" content="Join industry leaders at TechConf 2026. Three days of cutting-edge tech insights, networking, and innovation in San Francisco.">
   
   <meta property="og:title" content="TechConf 2026 - Premier Technology Conference">
-  <meta property="og:description" content="Join industry leaders at TechConf 2026 for cutting-edge insights on AI, cloud computing, and software development.">
+  <meta property="og:description" content="Join industry leaders at TechConf 2026. Three days of cutting-edge tech insights, networking, and innovation.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://techconf2026.example.com">
+  <meta property="og:url" content="https://techconf2026.com">
   
   <meta name="twitter:card" content="summary_large_image">
   
-  <link rel="canonical" href="https://techconf2026.example.com">
+  <link rel="canonical" href="https://techconf2026.com">
   
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/navigation.css">
   <link rel="stylesheet" href="styles/sections.css">
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/speakers.css">
-  
-  <script type="module" src="scripts/navigation.js" defer></script>
-  <script type="module" src="scripts/modal.js" defer></script>
-  <script type="module" src="scripts/schedule.js" defer></script>
+  <link rel="stylesheet" href="styles/schedule.css">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-  
+
   <header role="banner">
     <nav role="navigation" aria-label="Main navigation">
       <div class="nav-container">
         <div class="nav-brand">
           <a href="#hero" aria-label="TechConf 2026 Home">TechConf 2026</a>
         </div>
-        <button 
-          class="nav-toggle" 
-          aria-expanded="false" 
-          aria-controls="nav-menu"
-          aria-label="Toggle navigation menu"
-        >
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
           <span class="hamburger"></span>
         </button>
         <ul id="nav-menu" class="nav-menu" role="list">
-          <li><a href="#hero" aria-current="page">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#speakers">Speakers</a></li>
           <li><a href="#schedule">Schedule</a></li>
-          <li><a href="#register" class="nav-cta">Register</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#registration">Register</a></li>
         </ul>
       </div>
     </nav>
   </header>
 
   <main id="main" role="main">
-    <section id="hero" class="hero">
+    <section id="hero" class="hero-section">
       <div class="container">
         <h1>TechConf 2026</h1>
         <p class="hero-subtitle">Shaping the Future of Technology</p>
         <p class="hero-date">June 15-17, 2026 | San Francisco, CA</p>
-        <div class="hero-actions">
-          <a href="#register" class="btn btn-primary">Register Now</a>
-          <a href="#schedule" class="btn btn-secondary">View Schedule</a>
+        <div class="hero-cta">
+          <a href="#registration" class="btn btn-primary">Register Now</a>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
         </div>
       </div>
     </section>
 
-    <section id="about" class="about">
+    <section id="about" class="about-section section">
       <div class="container">
         <h2>About TechConf 2026</h2>
-        <p class="section-intro">Join us for three days of innovation, learning, and networking with industry leaders and technology pioneers.</p>
-        <div class="about-grid">
-          <article class="about-card">
-            <h3>World-Class Speakers</h3>
-            <p>Learn from renowned experts and thought leaders in AI, cloud computing, security, and software development.</p>
-          </article>
-          <article class="about-card">
-            <h3>Hands-On Workshops</h3>
-            <p>Participate in interactive workshops and gain practical skills you can apply immediately.</p>
-          </article>
-          <article class="about-card">
-            <h3>Networking Opportunities</h3>
-            <p>Connect with peers, potential collaborators, and industry professionals from around the world.</p>
-          </article>
-        </div>
+        <p>Join us for three days of cutting-edge technology insights, networking opportunities, and hands-on workshops. TechConf 2026 brings together industry leaders, innovators, and technology enthusiasts from around the world.</p>
       </div>
     </section>
 
-    <section id="speakers" class="speakers">
+    <section id="speakers" class="speakers-section section">
       <div class="container">
         <h2>Featured Speakers</h2>
-        <p class="section-subtitle">Meet our distinguished lineup of industry experts</p>
         <div class="speakers-grid">
-          <article class="speaker-card" data-speaker="sarah-chen">
+          <article class="speaker-card">
             <img src="https://via.placeholder.com/300x300" alt="Dr. Sarah Chen" loading="lazy" width="300" height="300">
             <h3>Dr. Sarah Chen</h3>
             <p class="speaker-title">AI Research Director</p>
-            <p class="speaker-company">TechCorp AI Labs</p>
-            <button class="btn-link" data-modal-trigger="sarah-chen" aria-label="View Dr. Sarah Chen's full bio">View Bio</button>
+            <p class="speaker-company">TechCorp</p>
+            <button class="btn-link" data-speaker="sarah-chen" aria-label="View Dr. Sarah Chen's bio">View Bio</button>
           </article>
-          
-          <article class="speaker-card" data-speaker="marcus-rodriguez">
+          <article class="speaker-card">
             <img src="https://via.placeholder.com/300x300" alt="Marcus Rodriguez" loading="lazy" width="300" height="300">
             <h3>Marcus Rodriguez</h3>
             <p class="speaker-title">Cloud Architecture Lead</p>
-            <p class="speaker-company">CloudScale Systems</p>
-            <button class="btn-link" data-modal-trigger="marcus-rodriguez" aria-label="View Marcus Rodriguez's full bio">View Bio</button>
+            <p class="speaker-company">CloudScale</p>
+            <button class="btn-link" data-speaker="marcus-rodriguez" aria-label="View Marcus Rodriguez's bio">View Bio</button>
           </article>
-          
-          <article class="speaker-card" data-speaker="emily-watson">
-            <img src="https://via.placeholder.com/300x300" alt="Dr. Emily Watson" loading="lazy" width="300" height="300">
-            <h3>Dr. Emily Watson</h3>
+          <article class="speaker-card">
+            <img src="https://via.placeholder.com/300x300" alt="Emily Watson" loading="lazy" width="300" height="300">
+            <h3>Emily Watson</h3>
             <p class="speaker-title">Cybersecurity Expert</p>
-            <p class="speaker-company">SecureNet Solutions</p>
-            <button class="btn-link" data-modal-trigger="emily-watson" aria-label="View Dr. Emily Watson's full bio">View Bio</button>
-          </article>
-          
-          <article class="speaker-card" data-speaker="james-kim">
-            <img src="https://via.placeholder.com/300x300" alt="James Kim" loading="lazy" width="300" height="300">
-            <h3>James Kim</h3>
-            <p class="speaker-title">Senior Software Architect</p>
-            <p class="speaker-company">DevFlow Technologies</p>
-            <button class="btn-link" data-modal-trigger="james-kim" aria-label="View James Kim's full bio">View Bio</button>
+            <p class="speaker-company">SecureNet</p>
+            <button class="btn-link" data-speaker="emily-watson" aria-label="View Emily Watson's bio">View Bio</button>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="schedule" class="schedule">
-      <!-- Schedule content will be dynamically generated by schedule.js -->
+    <section id="schedule" class="schedule-section section">
+      <div class="container">
+        <h2>Conference Schedule</h2>
+        <div class="schedule-tabs">
+          <button class="schedule-tab active" data-day="day1" aria-selected="true" role="tab">Day 1 - June 15</button>
+          <button class="schedule-tab" data-day="day2" aria-selected="false" role="tab">Day 2 - June 16</button>
+          <button class="schedule-tab" data-day="day3" aria-selected="false" role="tab">Day 3 - June 17</button>
+        </div>
+        <div class="schedule-content">
+          <div class="schedule-day active" data-day="day1" role="tabpanel">
+            <div class="schedule-item">
+              <time class="schedule-time" datetime="09:00">9:00 AM</time>
+              <div class="schedule-details">
+                <h3>Opening Keynote</h3>
+                <p>Dr. Sarah Chen - The Future of AI</p>
+              </div>
+            </div>
+            <div class="schedule-item">
+              <time class="schedule-time" datetime="11:00">11:00 AM</time>
+              <div class="schedule-details">
+                <h3>Workshop: Cloud Architecture</h3>
+                <p>Marcus Rodriguez - Building Scalable Systems</p>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-day" data-day="day2" role="tabpanel">
+            <div class="schedule-item">
+              <time class="schedule-time" datetime="09:00">9:00 AM</time>
+              <div class="schedule-details">
+                <h3>Security Best Practices</h3>
+                <p>Emily Watson - Protecting Your Infrastructure</p>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-day" data-day="day3" role="tabpanel">
+            <div class="schedule-item">
+              <time class="schedule-time" datetime="09:00">9:00 AM</time>
+              <div class="schedule-details">
+                <h3>Closing Keynote</h3>
+                <p>Panel Discussion - The Next Decade in Tech</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="register" class="register">
+    <section id="pricing" class="pricing-section section">
+      <div class="container">
+        <h2>Ticket Pricing</h2>
+        <p class="section-subtitle">Choose the perfect ticket for your conference experience</p>
+        
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="pricing-badge">Limited Time</div>
+            <div class="pricing-header">
+              <h3 class="pricing-tier">Early Bird</h3>
+              <p class="pricing-description">Perfect for early planners</p>
+            </div>
+            <div class="pricing-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount">299</span>
+              <span class="price-period">per ticket</span>
+              <span class="price-original">Regular $399</span>
+            </div>
+            <ul class="pricing-features">
+              <li><span>✓</span> Full conference access</li>
+              <li><span>✓</span> All keynote sessions</li>
+              <li><span>✓</span> Workshop access</li>
+              <li><span>✓</span> Conference materials</li>
+              <li><span>✓</span> Networking events</li>
+              <li class="feature-disabled"><span>✗</span> VIP lounge access</li>
+              <li class="feature-disabled"><span>✗</span> One-on-one sessions</li>
+            </ul>
+            <a href="#registration" class="pricing-cta">Get Early Bird</a>
+          </article>
+
+          <article class="pricing-card featured">
+            <div class="pricing-badge">Most Popular</div>
+            <div class="pricing-header">
+              <h3 class="pricing-tier">Regular</h3>
+              <p class="pricing-description">Best value for attendees</p>
+            </div>
+            <div class="pricing-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount">399</span>
+              <span class="price-period">per ticket</span>
+            </div>
+            <ul class="pricing-features">
+              <li><span>✓</span> Full conference access</li>
+              <li><span>✓</span> All keynote sessions</li>
+              <li><span>✓</span> Workshop access</li>
+              <li><span>✓</span> Conference materials</li>
+              <li><span>✓</span> Networking events</li>
+              <li><span>✓</span> <strong>Digital recordings</strong></li>
+              <li class="feature-disabled"><span>✗</span> VIP lounge access</li>
+            </ul>
+            <a href="#registration" class="pricing-cta">Get Regular Ticket</a>
+          </article>
+
+          <article class="pricing-card">
+            <div class="pricing-badge">Premium</div>
+            <div class="pricing-header">
+              <h3 class="pricing-tier">VIP</h3>
+              <p class="pricing-description">Ultimate conference experience</p>
+            </div>
+            <div class="pricing-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount">599</span>
+              <span class="price-period">per ticket</span>
+            </div>
+            <ul class="pricing-features">
+              <li><span>✓</span> Full conference access</li>
+              <li><span>✓</span> All keynote sessions</li>
+              <li><span>✓</span> Workshop access</li>
+              <li><span>✓</span> Conference materials</li>
+              <li><span>✓</span> Networking events</li>
+              <li><span>✓</span> Digital recordings</li>
+              <li><span>✓</span> <strong>VIP lounge access</strong></li>
+              <li><span>✓</span> <strong>One-on-one sessions</strong></li>
+              <li><span>✓</span> <strong>Priority seating</strong></li>
+            </ul>
+            <a href="#registration" class="pricing-cta">Get VIP Access</a>
+          </article>
+        </div>
+
+        <div class="feature-comparison">
+          <h3>Feature Comparison</h3>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Early Bird</th>
+                <th scope="col">Regular</th>
+                <th scope="col">VIP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Conference Access</td>
+                <td><span class="feature-check">✓</span></td>
+                <td><span class="feature-check">✓</span></td>
+                <td><span class="feature-check">✓</span></td>
+              </tr>
+              <tr>
+                <td>All Keynotes</td>
+                <td><span class="feature-check">✓</span></td>
+                <td><span class="feature-check">✓</span></td>
+                <td><span class="feature-check">✓</span></td>
+              </tr>
+              <tr>
+                <td>Workshop Access</td>
+                <td><span class="feature-check">✓</span></td>
+                <td><span class="feature-check">✓</span></td>
+                <td><span class="feature-check">✓</span></td>
+              </tr>
+              <tr>
+                <td>Digital Recordings</td>
+                <td><span class="feature-cross">✗</span></td>
+                <td><span class="feature-check">✓</span></td>
+                <td><span class="feature-check">✓</span></td>
+              </tr>
+              <tr>
+                <td>VIP Lounge</td>
+                <td><span class="feature-cross">✗</span></td>
+                <td><span class="feature-cross">✗</span></td>
+                <td><span class="feature-check">✓</span></td>
+              </tr>
+              <tr>
+                <td>One-on-One Sessions</td>
+                <td><span class="feature-cross">✗</span></td>
+                <td><span class="feature-cross">✗</span></td>
+                <td><span class="feature-check">✓</span></td>
+              </tr>
+              <tr>
+                <td>Priority Seating</td>
+                <td><span class="feature-cross">✗</span></td>
+                <td><span class="feature-cross">✗</span></td>
+                <td><span class="feature-check">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="pricing-note">
+          All prices are in USD. Early Bird pricing available until March 31, 2026. Group discounts available for 5+ attendees.
+        </p>
+      </div>
+    </section>
+
+    <section id="registration" class="registration-section section">
       <div class="container">
         <h2>Register for TechConf 2026</h2>
         <p class="section-subtitle">Secure your spot at the premier technology conference</p>
-        <div class="register-content">
-          <p>Registration opens soon. Join our mailing list to be notified when tickets become available.</p>
-          <form class="register-form" method="POST" action="/register" novalidate>
-            <div class="form-group">
-              <label for="register-email">Email Address <span aria-label="required">*</span></label>
-              <input 
-                type="email" 
-                id="register-email" 
-                name="email"
-                required
-                aria-required="true"
-                aria-describedby="email-hint"
-                autocomplete="email"
-                placeholder="your.email@example.com"
+
+        <div class="registration-form">
+          <div class="form-message" data-form-message role="status" aria-live="polite"></div>
+
+          <form id="registration-form" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" novalidate>
+            <fieldset>
+              <legend>Attendee Information</legend>
+
+              <div class="form-field" data-field>
+                <label for="registration-name">
+                  Full Name
+                  <span aria-label="required">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="registration-name" 
+                  name="name"
+                  required
+                  aria-required="true"
+                  aria-invalid="false"
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="100"
+                >
+                <span class="error" data-field-error role="alert"></span>
+              </div>
+
+              <div class="form-field" data-field>
+                <label for="registration-email">
+                  Email Address
+                  <span aria-label="required">*</span>
+                </label>
+                <input 
+                  type="email" 
+                  id="registration-email" 
+                  name="email"
+                  required
+                  aria-required="true"
+                  aria-invalid="false"
+                  autocomplete="email"
+                  inputmode="email"
+                >
+                <span class="hint">We'll send your confirmation to this email</span>
+                <span class="error" data-field-error role="alert"></span>
+              </div>
+
+              <div class="form-field" data-field>
+                <label for="registration-company">
+                  Company/Organization
+                </label>
+                <input 
+                  type="text" 
+                  id="registration-company" 
+                  name="company"
+                  autocomplete="organization"
+                  maxlength="100"
+                >
+                <span class="error" data-field-error role="alert"></span>
+              </div>
+
+              <div class="form-field" data-field>
+                <label for="registration-ticket">
+                  Ticket Type
+                  <span aria-label="required">*</span>
+                </label>
+                <select 
+                  id="registration-ticket" 
+                  name="ticket"
+                  required
+                  aria-required="true"
+                  aria-invalid="false"
+                >
+                  <option value="">Select a ticket type</option>
+                  <option value="early-bird">Early Bird - $299</option>
+                  <option value="regular">Regular - $399</option>
+                  <option value="vip">VIP - $599</option>
+                </select>
+                <span class="error" data-field-error role="alert"></span>
+              </div>
+
+              <input type="hidden" name="_subject" value="TechConf 2026 Registration">
+              <input type="hidden" name="_next" value="https://techconf2026.com/thank-you">
+
+              <button 
+                type="submit" 
+                class="form-submit"
+                data-submit-registration
+                aria-busy="false"
               >
-              <span id="email-hint" class="form-hint">We'll send you updates about registration and the conference</span>
-            </div>
-            <button type="submit" class="btn btn-primary">Notify Me</button>
+                <span class="button-text">Register Now</span>
+                <span class="button-spinner" aria-hidden="true"></span>
+              </button>
+            </fieldset>
           </form>
         </div>
       </div>
@@ -161,34 +389,12 @@
 
   <footer role="contentinfo">
     <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3>TechConf 2026</h3>
-          <p>Shaping the Future of Technology</p>
-        </div>
-        <div class="footer-section">
-          <h4>Quick Links</h4>
-          <ul role="list">
-            <li><a href="#about">About</a></li>
-            <li><a href="#speakers">Speakers</a></li>
-            <li><a href="#schedule">Schedule</a></li>
-            <li><a href="#register">Register</a></li>
-          </ul>
-        </div>
-        <div class="footer-section">
-          <h4>Contact</h4>
-          <p>Email: info@techconf2026.com</p>
-          <p>Phone: (555) 123-4567</p>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 TechConf. All rights reserved.</p>
-      </div>
+      <p>&copy; 2026 TechConf. All rights reserved.</p>
     </div>
   </footer>
 
-  <div id="modal-container" role="dialog" aria-modal="true" aria-hidden="true" class="modal-overlay">
-    <!-- Modal content will be dynamically inserted by modal.js -->
-  </div>
+  <script src="scripts/navigation.js"></script>
+  <script src="scripts/modal.js"></script>
+  <script src="scripts/schedule.js"></script>
 </body>
 </html>
