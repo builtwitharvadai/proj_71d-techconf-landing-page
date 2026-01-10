@@ -3,17 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>TechConf 2024 - Premier Technology Conference</title>
-  <meta name="description" content="Join industry leaders at TechConf 2024. Discover cutting-edge technology, network with experts, and transform your career.">
+  <title>TechConf 2026 - Premier Technology Conference</title>
+  <meta name="description" content="Join industry leaders at TechConf 2026. Three days of cutting-edge technology insights, networking, and innovation.">
   
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <meta property="og:title" content="TechConf 2026 - Premier Technology Conference">
+  <meta property="og:description" content="Join industry leaders at TechConf 2026. Three days of cutting-edge technology insights, networking, and innovation.">
+  <meta property="og:type" content="website">
   
-  <link rel="preload" href="styles/main.css" as="style">
+  <link rel="dns-prefetch" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   
   <link rel="stylesheet" href="styles/main.css">
-  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/navigation.css">
   <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/speakers.css">
+  
+  <script type="module" src="scripts/navigation.js" defer></script>
+  <script type="module" src="scripts/modal.js" defer></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -22,31 +29,212 @@
     <nav role="navigation" aria-label="Main navigation">
       <div class="nav-container">
         <div class="nav-brand">
-          <a href="/" aria-label="TechConf 2024 Home">
-            <span class="brand-logo" aria-hidden="true">TC</span>
-            <span class="brand-name">TechConf 2024</span>
-          </a>
+          <a href="#home" aria-label="TechConf 2026 Home">TechConf 2026</a>
         </div>
-        
-        <ul class="nav-menu" role="list" aria-hidden="true">
+        <button 
+          class="nav-toggle" 
+          aria-expanded="false" 
+          aria-controls="nav-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-icon"></span>
+        </button>
+        <ul id="nav-menu" class="nav-menu" role="list">
           <li><a href="#home" aria-current="page">Home</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#speakers">Speakers</a></li>
           <li><a href="#schedule">Schedule</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#register" class="nav-cta">Register</a></li>
+          <li><a href="#register">Register</a></li>
         </ul>
       </div>
     </nav>
   </header>
   
   <main id="main" role="main">
-    <!-- Content sections will be added here -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Welcome to TechConf 2026</h1>
+        <p class="hero-subtitle">Join us for three days of innovation, learning, and networking</p>
+        <div class="hero-cta">
+          <a href="#register" class="btn btn-primary">Register Now</a>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About TechConf 2026</h2>
+        <p>TechConf 2026 brings together industry leaders, innovators, and technology enthusiasts for an unforgettable experience.</p>
+      </div>
+    </section>
+
+    <section id="speakers" class="speakers">
+      <div class="container">
+        <h2>Featured Speakers</h2>
+        <p class="section-subtitle">Learn from industry experts and thought leaders</p>
+        
+        <div class="speakers-grid">
+          <article 
+            class="speaker-card" 
+            data-speaker-id="sarah-chen"
+            data-speaker-bio="Dr. Sarah Chen is a pioneering researcher in artificial intelligence and machine learning, with over 15 years of experience leading cutting-edge AI projects. Her work focuses on ethical AI development and practical applications of machine learning in enterprise environments."
+            data-speaker-topics="Artificial Intelligence, Machine Learning, Ethical AI, Neural Networks"
+            role="button"
+            tabindex="0"
+          >
+            <div class="speaker-image">
+              <img 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=faces"
+                alt="Dr. Sarah Chen profile photo"
+                loading="lazy"
+                decoding="async"
+                width="400"
+                height="400"
+              >
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Dr. Sarah Chen</h3>
+              <p class="speaker-title">AI Research Lead</p>
+              <p class="speaker-company">TechCorp</p>
+              <p class="speaker-bio-preview">Pioneering researcher in artificial intelligence and machine learning with over 15 years of experience in ethical AI development.</p>
+              <span class="speaker-cta">View Details</span>
+            </div>
+          </article>
+
+          <article 
+            class="speaker-card" 
+            data-speaker-id="marcus-rodriguez"
+            data-speaker-bio="Marcus Rodriguez is a seasoned DevOps architect specializing in cloud infrastructure and automation. With a track record of transforming enterprise operations, he has helped numerous Fortune 500 companies optimize their deployment pipelines and achieve unprecedented scalability."
+            data-speaker-topics="DevOps, Cloud Architecture, Kubernetes, CI/CD, Infrastructure as Code"
+            role="button"
+            tabindex="0"
+          >
+            <div class="speaker-image">
+              <img 
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=faces"
+                alt="Marcus Rodriguez profile photo"
+                loading="lazy"
+                decoding="async"
+                width="400"
+                height="400"
+              >
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Marcus Rodriguez</h3>
+              <p class="speaker-title">DevOps Architect</p>
+              <p class="speaker-company">CloudSystems</p>
+              <p class="speaker-bio-preview">Seasoned DevOps architect specializing in cloud infrastructure and automation, helping Fortune 500 companies optimize operations.</p>
+              <span class="speaker-cta">View Details</span>
+            </div>
+          </article>
+
+          <article 
+            class="speaker-card" 
+            data-speaker-id="emily-watson"
+            data-speaker-bio="Dr. Emily Watson is a renowned cybersecurity expert with extensive experience in threat detection, incident response, and security architecture. She has led security initiatives for major financial institutions and government agencies, developing innovative approaches to protecting critical infrastructure."
+            data-speaker-topics="Cybersecurity, Threat Detection, Security Architecture, Zero Trust, Incident Response"
+            role="button"
+            tabindex="0"
+          >
+            <div class="speaker-image">
+              <img 
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&crop=faces"
+                alt="Dr. Emily Watson profile photo"
+                loading="lazy"
+                decoding="async"
+                width="400"
+                height="400"
+              >
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Dr. Emily Watson</h3>
+              <p class="speaker-title">Cybersecurity Expert</p>
+              <p class="speaker-company">SecureNet</p>
+              <p class="speaker-bio-preview">Renowned cybersecurity expert with extensive experience in threat detection and security architecture for critical infrastructure.</p>
+              <span class="speaker-cta">View Details</span>
+            </div>
+          </article>
+
+          <article 
+            class="speaker-card" 
+            data-speaker-id="james-kim"
+            data-speaker-bio="James Kim is a frontend development leader passionate about creating exceptional user experiences through modern web technologies. He specializes in performance optimization, accessibility, and building scalable component systems that empower development teams to deliver high-quality applications."
+            data-speaker-topics="Frontend Development, React, Performance Optimization, Web Accessibility, Design Systems"
+            role="button"
+            tabindex="0"
+          >
+            <div class="speaker-image">
+              <img 
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=faces"
+                alt="James Kim profile photo"
+                loading="lazy"
+                decoding="async"
+                width="400"
+                height="400"
+              >
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">James Kim</h3>
+              <p class="speaker-title">Frontend Lead</p>
+              <p class="speaker-company">InnovateLab</p>
+              <p class="speaker-bio-preview">Frontend development leader passionate about exceptional user experiences, performance optimization, and accessible web applications.</p>
+              <span class="speaker-cta">View Details</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
-  
+
+  <div 
+    class="modal-backdrop" 
+    data-modal="speaker-modal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-describedby="modal-bio"
+  >
+    <div class="modal-content">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-header-content">
+            <h2 id="modal-title" class="modal-title"></h2>
+            <p class="modal-subtitle"></p>
+          </div>
+          <button 
+            type="button" 
+            class="modal-close" 
+            data-modal-close
+            aria-label="Close speaker details"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <img 
+            class="modal-speaker-image" 
+            src="" 
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="modal-section">
+            <h3 class="modal-section-title">About</h3>
+            <p id="modal-bio" class="modal-bio"></p>
+          </div>
+          <div class="modal-section">
+            <h3 class="modal-section-title">Expertise</h3>
+            <p class="modal-topics"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer role="contentinfo">
-    <!-- Footer content will be added here -->
+    <div class="container">
+      <p>&copy; 2026 TechConf. All rights reserved.</p>
+    </div>
   </footer>
-  
-  <script src="scripts/navigation.js" defer></script>
 </body>
 </html>
