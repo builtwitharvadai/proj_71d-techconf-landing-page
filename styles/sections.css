@@ -1,0 +1,481 @@
+/* ============================================
+   TechConf 2026 - Section Styles
+   Hero and Major Page Sections
+   ============================================ */
+
+/* ============================================
+   Hero Section - Full Viewport Impact
+   ============================================ */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--space-4xl);
+  padding-inline: var(--container-padding);
+  
+  /* Background image from Unsplash */
+  background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  
+  /* Gradient overlay for text readability */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(66, 153, 225, 0.9) 0%,
+      rgba(159, 122, 234, 0.85) 50%,
+      rgba(56, 178, 172, 0.9) 100%
+    );
+    z-index: -1;
+  }
+  
+  /* Radial gradient accent for depth */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 30% 50%,
+      rgba(255, 255, 255, 0.15) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Optimize background image loading */
+@media (prefers-reduced-data: reduce) {
+  .hero {
+    background-image: none;
+    background: var(--gradient-hero);
+  }
+}
+
+/* Mobile optimization - remove fixed attachment */
+@media (max-width: 767px) {
+  .hero {
+    background-attachment: scroll;
+    min-height: 100svh;
+  }
+}
+
+/* Hero content container */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  animation: hero-fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation-delay: 0.2s;
+  contain: layout style;
+}
+
+@keyframes hero-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero heading */
+.hero h1 {
+  font-size: var(--font-size-6xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  margin-block-end: var(--space-md);
+  color: var(--color-white);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Hero subtitle */
+.hero-subtitle {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  margin-block-end: var(--space-lg);
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  animation: hero-fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation-delay: 0.3s;
+}
+
+/* Hero description */
+.hero-description {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  margin-block-end: var(--space-xl);
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 700px;
+  margin-inline: auto;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  animation: hero-fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation-delay: 0.4s;
+}
+
+/* Hero metadata (date and location) */
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-block-end: var(--space-2xl);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: rgba(255, 255, 255, 0.95);
+  flex-wrap: wrap;
+  animation: hero-fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation-delay: 0.5s;
+}
+
+.hero-meta time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.hero-meta time::before {
+  content: '📅';
+  font-size: 1.2em;
+}
+
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.hero-location::before {
+  content: '📍';
+  font-size: 1.2em;
+}
+
+/* Hero action buttons */
+.hero-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  animation: hero-fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation-delay: 0.6s;
+}
+
+/* Enhanced button styles for hero section */
+.hero-actions .btn {
+  min-width: 180px;
+  padding: var(--space-md) var(--space-2xl);
+  font-size: var(--font-size-lg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: all var(--transition-base);
+}
+
+.hero-actions .btn-primary {
+  background: var(--color-white);
+  color: var(--color-primary-600);
+}
+
+.hero-actions .btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.hero-actions .btn-secondary {
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+  backdrop-filter: blur(8px);
+}
+
+.hero-actions .btn-secondary:hover {
+  background: var(--color-white);
+  color: var(--color-primary-600);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  .hero-content,
+  .hero-subtitle,
+  .hero-description,
+  .hero-meta,
+  .hero-actions {
+    animation: none !important;
+  }
+}
+
+/* Responsive adjustments for hero */
+@media (max-width: 767px) {
+  .hero h1 {
+    font-size: var(--font-size-4xl);
+  }
+  
+  .hero-subtitle {
+    font-size: var(--font-size-xl);
+  }
+  
+  .hero-description {
+    font-size: var(--font-size-base);
+  }
+  
+  .hero-meta {
+    flex-direction: column;
+    gap: var(--space-sm);
+    font-size: var(--font-size-base);
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .hero-actions .btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+/* ============================================
+   Section Base Styles
+   ============================================ */
+
+section {
+  position: relative;
+  padding-block: var(--space-4xl);
+  padding-inline: var(--container-padding);
+  contain: layout style;
+}
+
+/* Alternating section backgrounds */
+section:nth-of-type(even) {
+  background: var(--color-surface);
+}
+
+/* Section header */
+.section-header {
+  text-align: center;
+  margin-block-end: var(--space-3xl);
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.section-header h2 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  margin-block-end: var(--space-md);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.section-description {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* ============================================
+   Speakers Section
+   ============================================ */
+
+.speakers {
+  background: var(--color-background);
+}
+
+.speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-xl);
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+}
+
+/* ============================================
+   Schedule Section
+   ============================================ */
+
+.schedule {
+  background: var(--color-surface);
+}
+
+.schedule-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin-block-end: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.schedule-panel {
+  display: none;
+  max-width: 900px;
+  margin-inline: auto;
+  animation: section-fade-in 0.3s ease-out;
+}
+
+.schedule-panel.active {
+  display: block;
+}
+
+@keyframes section-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Pricing Section
+   ============================================ */
+
+.pricing {
+  background: var(--color-background);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-xl);
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  align-items: start;
+}
+
+/* ============================================
+   Registration Section
+   ============================================ */
+
+.registration {
+  background: var(--color-surface);
+}
+
+.registration-form {
+  max-width: 600px;
+  margin-inline: auto;
+  background: var(--color-background);
+  padding: var(--space-2xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   Section Transitions
+   ============================================ */
+
+@supports (animation-timeline: view()) {
+  section {
+    animation: section-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  
+  @keyframes section-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 767px) {
+  section {
+    padding-block: var(--space-3xl);
+  }
+  
+  .section-header h2 {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .section-description {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .speakers-grid,
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .speakers-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-2xl);
+    background: none;
+    color: black;
+  }
+  
+  .hero::before,
+  .hero::after {
+    display: none;
+  }
+  
+  .hero-actions {
+    display: none;
+  }
+  
+  section {
+    page-break-inside: avoid;
+    padding-block: var(--space-xl);
+  }
+  
+  .section-header h2 {
+    page-break-after: avoid;
+  }
+}
