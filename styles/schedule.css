@@ -1,0 +1,620 @@
+/* ============================================
+   TechConf 2026 - Schedule Section Styles
+   Tabbed Interface, Multi-track Display, Filtering
+   ============================================ */
+
+/* ============================================
+   Schedule Section Layout
+   ============================================ */
+
+#schedule {
+  background: var(--color-background);
+  position: relative;
+}
+
+#schedule .container {
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+}
+
+#schedule h2 {
+  text-align: center;
+  margin-block-end: var(--space-sm);
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  margin-block-end: var(--space-2xl);
+}
+
+/* ============================================
+   Tabbed Interface
+   ============================================ */
+
+.schedule-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin-block-end: var(--space-2xl);
+  flex-wrap: wrap;
+  padding-inline: var(--space-md);
+}
+
+.schedule-tab {
+  padding: var(--space-md) var(--space-xl);
+  background: transparent;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.schedule-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  z-index: -1;
+}
+
+.schedule-tab:hover {
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-500);
+  transform: translateY(-2px);
+}
+
+.schedule-tab:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+.schedule-tab.tab-active {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.schedule-tab.tab-active::before {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .schedule-tabs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .schedule-tab {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ============================================
+   Filtering Controls
+   ============================================ */
+
+.schedule-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: center;
+  margin-block-end: var(--space-2xl);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 200px;
+}
+
+.filter-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.filter-select {
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-select:hover {
+  border-color: var(--color-border-hover);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.filter-reset {
+  padding: var(--space-sm) var(--space-lg);
+  background: transparent;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.filter-reset:hover {
+  border-color: var(--color-error);
+  color: var(--color-error);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.filter-reset:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  width: 100%;
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.active-filters[aria-hidden="true"] {
+  display: none;
+}
+
+.active-filters .filter-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-primary-100);
+  color: var(--color-primary-700);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (prefers-color-scheme: dark) {
+  .filter-tag {
+    background: rgba(66, 153, 225, 0.2);
+    color: var(--color-primary-300);
+  }
+}
+
+.filter-tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2em;
+  height: 1.2em;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2em;
+  line-height: 1;
+  color: currentColor;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.filter-tag-remove:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.filter-tag-remove:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+@media (max-width: 768px) {
+  .schedule-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .filter-reset {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   Schedule Content Panels
+   ============================================ */
+
+.schedule-content {
+  position: relative;
+  min-height: 400px;
+}
+
+.schedule-panel {
+  display: none;
+  animation: fade-in var(--transition-base);
+}
+
+.schedule-panel.panel-active {
+  display: block;
+}
+
+.schedule-panel.panel-hidden {
+  display: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule-panel {
+    animation: none;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ============================================
+   Session Grid Layout
+   ============================================ */
+
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
+  gap: var(--space-lg);
+  padding-block: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .session-grid {
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .session-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.no-sessions,
+.no-results-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-3xl);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+/* ============================================
+   Session Cards
+   ============================================ */
+
+.session-card {
+  container-type: inline-size;
+  container-name: session;
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+.session-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(99, 102, 241, 0.05) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.session-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-primary-200);
+}
+
+.session-card:hover::before {
+  opacity: 1;
+}
+
+.session-card:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+.session-card.session-hidden {
+  display: none;
+}
+
+.session-card.session-visible {
+  display: block;
+}
+
+/* ============================================
+   Session Card Header
+   ============================================ */
+
+.session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-block-end: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.session-track {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: var(--shadow-sm);
+}
+
+.session-time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-gray-100);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-color-scheme: dark) {
+  .session-time {
+    background: var(--color-gray-800);
+  }
+}
+
+/* ============================================
+   Session Card Content
+   ============================================ */
+
+.session-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-block-end: var(--space-sm);
+  line-height: var(--line-height-tight);
+}
+
+.session-speaker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-600);
+  font-weight: var(--font-weight-medium);
+  margin-block-end: var(--space-xs);
+}
+
+.speaker-icon {
+  font-size: 1em;
+}
+
+.session-room {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-block-end: var(--space-md);
+}
+
+.room-icon {
+  font-size: 1em;
+}
+
+.session-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+/* ============================================
+   Container Query Adjustments
+   ============================================ */
+
+@container session (width > 400px) {
+  .session-card {
+    padding: var(--space-xl);
+  }
+
+  .session-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .session-description {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* ============================================
+   Loading State
+   ============================================ */
+
+.schedule-content.loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.schedule-content.loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .schedule-content.loading::after {
+    background: rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* ============================================
+   Responsive Mobile Optimizations
+   ============================================ */
+
+@media (max-width: 640px) {
+  .session-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .session-card {
+    padding: var(--space-md);
+  }
+
+  .session-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .session-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .session-description {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+  .schedule-tabs,
+  .schedule-filters {
+    display: none !important;
+  }
+
+  .schedule-panel {
+    display: block !important;
+  }
+
+  .schedule-panel.panel-hidden {
+    display: block !important;
+  }
+
+  .session-card {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid var(--color-border);
+  }
+
+  .session-card:hover {
+    transform: none;
+  }
+}
+
+/* ============================================
+   Accessibility Enhancements
+   ============================================ */
+
+@media (prefers-contrast: high) {
+  .schedule-tab,
+  .filter-select,
+  .filter-reset,
+  .session-card {
+    border-width: 3px;
+  }
+
+  .session-track {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule-tab,
+  .session-card,
+  .filter-select,
+  .filter-reset {
+    transition-duration: 0.01ms !important;
+  }
+
+  .session-card:hover {
+    transform: none;
+  }
+
+  .schedule-tab:hover {
+    transform: none;
+  }
+}
